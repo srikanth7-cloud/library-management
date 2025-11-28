@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: libraryfrontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: libraryfrontend
+  template:
+    metadata:
+      labels:
+        app: libraryfrontend
+    spec:
+      containers:
+      - name: libraryfrontend
+        image: libraryfrontend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: libraryfrontend
+spec:
+  selector:
+    app: libraryfrontend
+  ports:
+  - port: 80
+    targetPort: 80
+  type: NodePort
